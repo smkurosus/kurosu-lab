@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Kurosu Lab">
+  <rect width="64" height="64" rx="6" fill="#FAF7F2"/>
+  <path d="M32 6.5 54.1 19.25v25.5L32 57.5 9.9 44.75v-25.5Z" fill="none" stroke="#0B1B2B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 19.5 43.26 26v13L32 45.5 20.74 39V26Z" fill="none" stroke="#0B1B2B" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/>
+  <g fill="#0B1B2B">
+    <circle cx="32" cy="6.5" r="3.4"/>
+    <circle cx="54.1" cy="19.25" r="3.4"/>
+    <circle cx="54.1" cy="44.75" r="3.4"/>
+    <circle cx="9.9" cy="44.75" r="3.4"/>
+    <circle cx="9.9" cy="19.25" r="3.4"/>
+  </g>
+  <circle cx="32" cy="57.5" r="3.8" fill="#0E7C7B"/>
+  <circle cx="32" cy="32.5" r="4.2" fill="#0E7C7B"/>
+</svg>
