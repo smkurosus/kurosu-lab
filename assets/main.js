@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Publications filter & search
   var tabs = document.querySelectorAll(".pub-tab");
   var sections = document.querySelectorAll(".pub-section");
   var searchInput = document.getElementById("pub-search");
@@ -58,10 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    if (searchInput) {
-      searchInput.addEventListener("input", applyFilter);
-    }
-
+    if (searchInput) searchInput.addEventListener("input", applyFilter);
     applyFilter();
   }
 });
