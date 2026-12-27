@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-hidden="true">
+  <g stroke="#F3F0E8" stroke-opacity=".28" stroke-width="1.1">
+    <path d="M318 28 L392 62 L448 118 L486 188 L498 262 L468 328 L402 372 L318 392 L234 372 L168 328 L138 262 L150 188 L188 118 L244 62 Z"/>
+    <path d="M318 48 L378 78 L426 128 L458 190 L468 254 L444 310 L388 348 L318 364 L248 348 L192 310 L168 254 L178 190 L210 128 L258 78 Z"/>
+    <path d="M318 28 V392"/>
+    <path d="M150 188 H486"/>
+    <path d="M188 118 L448 328"/>
+    <path d="M448 118 L188 328"/>
+    <path d="M244 62 L402 372"/>
+    <path d="M392 62 L234 372"/>
+    <path d="M168 262 H468"/>
+    <path d="M138 262 L318 188 L498 262"/>
+    <path d="M168 328 L318 254 L468 328"/>
+    <path d="M234 372 L318 310 L402 372"/>
+  </g>
+  <g stroke="#F3F0E8" stroke-opacity=".16" stroke-width=".8">
+    <path d="M318 78 H468"/>
+    <path d="M300 108 H458"/>
+    <path d="M286 138 H448"/>
+    <path d="M274 168 H438"/>
+    <path d="M268 198 H428"/>
+    <path d="M274 228 H418"/>
+    <path d="M286 258 H408"/>
+    <path d="M300 288 H392"/>
+    <path d="M318 318 H372"/>
+  </g>
+</svg>
