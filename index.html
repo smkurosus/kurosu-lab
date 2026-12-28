@@ -15,12 +15,12 @@
   <link rel="icon" href="assets/brand/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/brand/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261228-1b">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap masthead">
-    <a class="name" href="index.html">Michio Kurosu, PhD</a>
+    <a class="name" href="index.html"><img class="brand-mark" src="assets/brand/MK_Wordmark_Carbon_Olive.svg" alt="" width="300" height="186"><span>Michio Kurosu, PhD</span></a>
     <nav aria-label="Primary">
       <ul>
         <li><a href="team.html">About</a></li>
@@ -28,10 +28,10 @@
         <li><a href="publications.html">Publications</a></li>
         <li><a href="publications.html#patents">Patents</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a class="consult-nav" href="consulting/"><span class="consult-label"><img src="assets/brand/favicon.svg" alt="">MK Consulting</span></a></li>
+        <li class="nav-consult"><a class="consult-nav" href="consulting/" aria-label="MK Consulting"><img src="assets/brand/MK_Consulting_Compact_Lockup_Warm_Limestone_NoTagline.svg" alt=""></a></li>
       </ul>
     </nav>
-    <a class="consult-nav compact-consult" href="consulting/"><span class="consult-label"><img src="assets/brand/favicon.svg" alt="">MK Consulting</span></a>
+    <a class="consult-nav compact-consult" href="consulting/" aria-label="MK Consulting"><img src="assets/brand/MK_Consulting_Compact_Lockup_Warm_Limestone_NoTagline.svg" alt=""></a>
     <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -49,17 +49,19 @@
       </div>
     </div>
     <div class="portrait-container">
-      <img class="reveal" src="assets/photography/academic/photo-002.webp" alt="Michio Kurosu outdoors with a camera">
+      <img src="assets/photography/academic/photo-002.webp" alt="Michio Kurosu outdoors with a camera">
     </div>
   </section>
 
   <div class="profile-strip">
     <div class="wrap profile-strip-inner">
       <span class="profile-title">Academic Profiles</span>
-      <a href="https://www.uthsc.edu/faculty/profile/?netid=mkurosu" target="_blank" rel="noopener">UTHSC Faculty</a>
-      <a href="https://orcid.org/0000-0003-0092-0619" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kurosu+M%5BAuthor%5D" target="_blank" rel="noopener">PubMed</a>
-      <a href="https://www.linkedin.com/in/michiokurosuphd/" target="_blank" rel="noopener">LinkedIn</a>
+      <nav class="profile-links" aria-label="Academic profiles">
+        <a href="https://www.uthsc.edu/faculty/profile/?netid=mkurosu" target="_blank" rel="noopener">UTHSC Faculty</a>
+        <a href="https://orcid.org/0000-0003-0092-0619" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kurosu+M%5BAuthor%5D" target="_blank" rel="noopener">PubMed</a>
+        <a href="https://www.linkedin.com/in/michiokurosuphd/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
   </div>
 
@@ -173,13 +175,12 @@
   </section>
 
   <section class="consult-gateway" id="consulting">
-    <img class="wireframe" src="assets/brand/oak-wireframe.svg" alt="">
     <div class="wrap consult-gateway-grid">
-      <img class="consult-lockup" src="assets/brand/MK_Consulting_Compact_Lockup_Warm_Limestone.svg" alt="MK Consulting — Medicinal Chemistry and Drug Discovery">
+      <img class="consult-lockup" src="assets/brand/MK_Consulting_Horizontal_Warm_Limestone.svg" alt="MK Consulting">
       <div>
         <div class="eyebrow">Independent Consultancy</div>
-        <h2>MK Consulting</h2>
-        <p class="body">Independent medicinal chemistry and drug discovery consulting. University research, patents, and academic appointments are described on the academic pages.</p>
+        <h2>From Scientific Discovery to Practical Innovation.</h2>
+        <p class="body">Independent pharmaceutical consulting.</p>
         <a class="link" href="consulting/">Discover MK Consulting <span class="arrow">→</span></a>
       </div>
     </div>
@@ -204,6 +205,6 @@
   </div>
   <div class="wrap footer-bottom">Michio Kurosu, PhD · Academic Profile</div>
 </footer>
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v=20261228-1b" defer></script>
 </body>
 </html>

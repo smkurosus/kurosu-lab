@@ -46,8 +46,9 @@ input:focus-visible {
 
 .wrap {
   max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 6.1%;
+  margin-inline: auto;
+  padding-inline: 6.1%;
+  padding-block: 0;
 }
 
 h1, h2, h3, h4 {
@@ -121,19 +122,26 @@ header.site-header {
   justify-content: space-between;
   gap: 16px;
   min-height: 59px;
-  padding: 9px 0;
+  padding-block: 9px;
   position: relative;
 }
 
 .masthead .name {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: 0.42em;
   font-family: var(--serif);
   font-size: 19px;
   letter-spacing: -0.5px;
   color: var(--carbon);
   white-space: nowrap;
+}
+
+.masthead .brand-mark {
+  height: 0.68em;
+  width: auto;
+  display: block;
+  flex: 0 0 auto;
 }
 
 nav ul {
@@ -152,7 +160,8 @@ nav ul a {
   color: var(--carbon);
   font-size: 13px;
   font-weight: 500;
-  transition: color 0.18s ease;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease, opacity 0.18s ease;
 }
 
 nav ul a.active { color: var(--forest); }
@@ -160,7 +169,26 @@ nav ul a.active { color: var(--forest); }
 .consult-nav {
   display: inline-flex;
   align-items: center;
-  min-height: 30px;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 11px;
+  background: var(--carbon);
+  border: 0;
+  border-radius: 2px;
+  line-height: 0;
+  box-shadow: 0 1px 0 rgba(28, 29, 26, 0.04);
+  transition: background 0.22s ease, transform 0.22s cubic-bezier(.2,.7,.35,1), box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.consult-nav img {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.consult-nav:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
 }
 
 .consult-label {
@@ -204,7 +232,7 @@ nav ul a.active { color: var(--forest); }
   grid-template-columns: 1.18fr 0.82fr;
   gap: 3%;
   align-items: center;
-  padding: 28px 0 24px;
+  padding-block: 28px 24px;
 }
 
 .hero h1 {
@@ -244,6 +272,8 @@ nav ul a.active { color: var(--forest); }
   justify-self: center;
   aspect-ratio: 1;
   background: var(--limestone);
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .portrait-container img,
@@ -255,36 +285,43 @@ nav ul a.active { color: var(--forest); }
 }
 
 .portrait-container img {
-  object-position: 54% 38%;
-  filter: contrast(1.08);
-  mask-image: radial-gradient(ellipse 96% 96% at 50% 44%, #000 90%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 44%, #000 90%, transparent 100%);
-}
-
-.portrait-container img.reveal {
-  animation: portrait-reveal 1.8s cubic-bezier(.2,.7,.35,1) both;
-}
-
-@keyframes portrait-reveal {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  object-position: 54% 43%;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 51% 43%, #000 34%, transparent 68%);
+  mask-image: radial-gradient(ellipse 70% 70% at 51% 43%, #000 34%, transparent 68%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .profile-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 24px;
   background: #eae7dc;
-  padding: 12px 0;
-  font-size: 12px;
+  border-block: 1px solid rgba(176, 170, 152, 0.45);
+  padding-block: 14px;
+  font-size: 13px;
 }
 
 .profile-strip .profile-title {
   font-size: 11px;
-  font-weight: 500;
-  color: var(--forest);
-  margin-right: auto;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carbon);
+  padding-right: 16px;
+  margin-right: 4px;
+  border-right: 1px solid var(--taupe);
+  white-space: nowrap;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-left: auto;
 }
 
 .profile-strip a {
@@ -293,9 +330,12 @@ nav ul a.active { color: var(--forest); }
   min-height: 28px;
   display: inline-flex;
   align-items: center;
+  border-bottom: 1px solid var(--bronze);
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-.section { padding: 32px 0; }
+.section { padding-block: 32px; }
 
 .section-heading {
   display: flex;
@@ -385,32 +425,40 @@ nav ul a.active { color: var(--forest); }
   grid-template-columns: 0.6fr 1.4fr;
   gap: 4%;
   align-items: center;
-  padding: 12px 0 28px;
+  padding-block: 12px 28px;
 }
 
 .group-photo {
   width: min(100%, 220px);
   aspect-ratio: 1;
   background: var(--limestone);
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .group-photo img {
-  object-position: 50% 42%;
-  mask-image: radial-gradient(ellipse 71% 72% at 50% 48%, #000 59%, transparent 99%);
-  -webkit-mask-image: radial-gradient(ellipse 71% 72% at 50% 48%, #000 59%, transparent 99%);
+  object-position: 50% 60%;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 36%, transparent 70%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 36%, transparent 70%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .profile-strip-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
+  gap: 10px 18px;
 }
 
 .consult-gateway {
   background: var(--carbon);
   color: var(--limestone);
-  padding: 36px 0;
+  padding-block: 40px;
   position: relative;
   overflow: hidden;
 }
@@ -437,7 +485,7 @@ nav ul a.active { color: var(--forest); }
 
 .consult-lockup {
   width: 100%;
-  max-width: 280px;
+  max-width: 275px;
   min-width: 200px;
   height: auto;
   position: relative;
@@ -457,7 +505,7 @@ nav ul a.active { color: var(--forest); }
 
 .consult-gateway a:focus-visible { outline-color: var(--limestone); }
 
-.site-footer { padding: 24px 0 18px; }
+.site-footer { padding-block: 24px 18px; }
 
 .footer-grid {
   display: grid;
@@ -719,6 +767,19 @@ body.consulting .footer-bottom { color: var(--taupe); }
   .link:hover .arrow,
   .tlink:hover::after { transform: translateX(4px); }
   .consult-label:hover { color: #e2c49c; }
+  .consult-nav:hover {
+    background: #313a32;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(28, 29, 26, 0.16);
+  }
+  .consult-nav:active {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  .profile-strip a:hover {
+    color: var(--hover);
+    border-bottom-color: var(--hover);
+  }
   .consult-gateway .link:hover,
   body.consulting .link:hover,
   body.consulting .consult-subnav a:hover { color: #e2c49c; }
@@ -726,14 +787,14 @@ body.consulting .footer-bottom { color: var(--taupe); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portrait-container img.reveal,
-  a, .arrow { animation: none !important; transition: none !important; }
+  a, .arrow, .consult-nav { animation: none !important; transition: none !important; }
 }
 
 @media (max-width: 900px) {
-  .wrap { padding: 0 6%; }
+  .wrap { padding-inline: 6%; }
   .menu-btn, .compact-consult { display: inline-flex; align-items: center; }
   .masthead nav { display: none; }
+  .nav-consult { display: none; }
   header.nav-open .masthead nav {
     display: block;
     position: absolute;
@@ -754,6 +815,16 @@ body.consulting .footer-bottom { color: var(--taupe); }
   }
   .hero { padding-top: 20px; }
   .portrait-container { width: min(100%, 260px); }
+  .profile-strip .profile-title {
+    flex-basis: 100%;
+    border-right: 0;
+    padding-right: 0;
+    margin-right: 0;
+  }
+  .profile-links { margin-left: 0; }
+  .consult-nav img { height: 16px; }
+  .masthead .name { font-size: 16px; }
+  .masthead { gap: 10px; }
   .program { grid-template-columns: 0.7fr 1.3fr; }
   .consult-lockup { max-width: 220px; }
   .consult-photo, .consult-support { justify-self: center; }
@@ -767,5 +838,15 @@ body.consulting .footer-bottom { color: var(--taupe); }
 @media (max-width: 560px) {
   .scholarship-grid { grid-template-columns: 1fr; }
   .program { grid-template-columns: 1fr; }
-  .masthead .name { font-size: 16px; }
+  .masthead { gap: 6px; }
+  .masthead .name { font-size: 14px; letter-spacing: -0.35px; gap: 0.34em; }
+  .compact-consult { padding: 6px 7px; min-height: 32px; }
+  .compact-consult img { height: 12px; }
+  .menu-btn { min-width: 40px; padding: 6px; }
+}
+
+@media (max-width: 390px) {
+  .masthead .name { font-size: 13px; }
+  .compact-consult img { height: 11.5px; }
+  .compact-consult { padding: 5px 6px; }
 }
