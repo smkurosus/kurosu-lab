@@ -14,7 +14,7 @@
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/brand/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261228-1b">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261229-nav">
 </head>
 <body class="consulting consult-page">
 <header class="site-header">
@@ -22,7 +22,7 @@
     <a class="name" href="index.html">
       <img class="consult-lockup" src="../assets/brand/MK_Consulting_Compact_Lockup_Warm_Limestone.svg" alt="MK Consulting">
     </a>
-    <nav aria-label="Consulting">
+    <nav id="primary-nav" aria-label="Consulting">
       <ul>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#expertise">Expertise</a></li>
@@ -31,7 +31,7 @@
         <li><a href="../index.html">Academic Profile</a></li>
       </ul>
     </nav>
-    <button class="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    <button class="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="menu-btn-bars" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -115,6 +115,6 @@
   </div>
   <div class="wrap footer-bottom">MK Consulting · Independent consultancy</div>
 </footer>
-<script src="../assets/main.js?v=20261228-1b" defer></script>
+<script src="../assets/main.js?v=20261229-nav" defer></script>
 </body>
 </html>
