@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smkurosus.github.io/kurosu-lab/sitemap.xml
+Sitemap: https://mkurosulab.com/sitemap.xml

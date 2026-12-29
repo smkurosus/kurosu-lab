@@ -3,12 +3,12 @@
 Academic profile of Michio Kurosu, Ph.D., Professor of Pharmaceutical Sciences at the University of Tennessee Health Science Center.
 
 ## Pages
-- [Academic profile](https://smkurosus.github.io/kurosu-lab/)
-- [Research](https://smkurosus.github.io/kurosu-lab/research.html)
-- [Publications](https://smkurosus.github.io/kurosu-lab/publications.html)
-- [About](https://smkurosus.github.io/kurosu-lab/team.html)
-- [Contact](https://smkurosus.github.io/kurosu-lab/contact.html)
-- [MK Consulting](https://smkurosus.github.io/kurosu-lab/consulting/)
+- [Academic profile](https://mkurosulab.com/)
+- [Research](https://mkurosulab.com/research.html)
+- [Publications](https://mkurosulab.com/publications.html)
+- [About](https://mkurosulab.com/team.html)
+- [Contact](https://mkurosulab.com/contact.html)
+- [MK Consulting](https://mkurosulab.com/consulting/)
 
 ## Profiles
 - [UTHSC faculty](https://www.uthsc.edu/faculty/profile/?netid=mkurosu)
