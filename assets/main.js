@@ -25,6 +25,12 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenuOpen(false);
+      });
+    });
+
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && header.classList.contains("nav-open")) {
         setMenuOpen(false);
