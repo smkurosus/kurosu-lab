@@ -928,8 +928,18 @@ body.consulting .footer-bottom { color: var(--taupe); }
     grid-template-columns: 1fr;
   }
   .hero { padding-top: 20px; }
-  .portrait-container { width: min(100%, 300px); }
-  .hero { padding-block: 32px 28px; }
+  .portrait-container { width: min(100%, 300px); margin-bottom: 12px; }
+  .portrait-container img {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 96%),
+      radial-gradient(ellipse 124% 118% at 52% 42%, #000 70%, rgba(0, 0, 0, 0.78) 86%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 96%),
+      radial-gradient(ellipse 124% 118% at 52% 42%, #000 70%, rgba(0, 0, 0, 0.78) 86%, transparent 100%);
+  }
+  .hero { padding-block: 32px 44px; }
   .section { padding-block: 40px; }
   .research-band { background-size: 92px auto; background-position: right -6px bottom 18px; }
   .profile-strip .profile-title {
