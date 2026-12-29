@@ -751,6 +751,12 @@ body.consulting .footer-bottom { color: var(--taupe); }
 .prog-meta dt { font-size: 11px; font-weight: 500; color: var(--forest); }
 .prog-meta dd { margin: 0; font-size: 14px; }
 .achievements { margin-top: 20px; padding: 18px 20px; background: var(--paper); }
+.achievements h3,
+.dir-item h3,
+.strain-card h3 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
 .dir-grid, .strain-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
 .dir-item, .strain-card { padding-top: 12px; border-top: 1px solid var(--rule); }
 .dir-item p, .strain-card li { color: var(--forest); font-size: 14px; }
