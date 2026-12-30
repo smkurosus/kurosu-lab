@@ -760,7 +760,7 @@ body.research-page .page-head {
 body.research-page .page-head .kicker,
 body.research-page .story-side .kicker,
 body.research-page .project-meta .kicker,
-body.research-page .project-meta .no,
+body.research-page .project-heading .no,
 body.research-page .contact .kicker,
 body.research-page .achievements h3 {
   display: block;
@@ -783,8 +783,7 @@ body.research-page .page-head .lead,
 body.research-page .prose p,
 body.research-page .prose li,
 body.research-page .prog-meta dd,
-body.research-page .contact p,
-body.research-page .contact-details {
+body.research-page .contact p {
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 400;
@@ -816,7 +815,8 @@ body.research-page .subnav a {
 }
 
 body.research-page .subnav a:focus-visible,
-body.research-page .project-follow a:focus-visible {
+body.research-page .project-follow a:focus-visible,
+body.research-page .inquiry-callout:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
 }
@@ -832,12 +832,24 @@ body.research-page .story.band {
   background: var(--paper);
 }
 
-body.research-page .story-grid,
-body.research-page .project-grid,
-body.research-page .contact-grid {
+body.research-page .story-grid {
   grid-template-columns: 220px 1fr;
   gap: 48px;
 }
+
+body.research-page .project-grid {
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas:
+    "meta heading"
+    "meta prose";
+  column-gap: 48px;
+  row-gap: 16px;
+  align-items: start;
+}
+
+body.research-page .project-heading { grid-area: heading; }
+body.research-page .project-meta { grid-area: meta; }
+body.research-page .project-grid > .prose { grid-area: prose; }
 
 body.research-page .story-side .num {
   display: block;
@@ -854,10 +866,12 @@ body.research-page .story-side .kicker {
   margin-top: 0;
 }
 
-body.research-page .prose {
+body.research-page .prose,
+body.research-page .project-heading {
   max-width: 42em;
 }
 
+body.research-page .project-heading h2,
 body.research-page .prose h2,
 body.research-page .contact h2 {
   font-family: var(--serif);
@@ -865,15 +879,15 @@ body.research-page .contact h2 {
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.18;
-  margin-bottom: 16px;
+  margin-bottom: 0;
+}
+
+body.research-page .project-heading .no {
+  margin-bottom: 8px;
 }
 
 body.research-page .prose p + p {
   margin-top: 14px;
-}
-
-body.research-page .project-meta .no {
-  margin-bottom: 8px;
 }
 
 body.research-page .prog-meta {
@@ -924,19 +938,25 @@ body.research-page .achievements li {
 }
 
 body.research-page .project-fig {
-  margin-top: 32px;
-  padding: 14px 14px 12px;
+  margin: 32px 0 0;
+  padding: 12px;
   border: 1px solid rgba(176, 170, 152, 0.55);
   background: var(--limestone);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 body.research-page .project-fig img {
+  display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
+  margin: 0;
 }
 
 body.research-page .project-fig .caption {
-  margin-top: 10px;
+  margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.5;
   color: var(--forest);
@@ -946,8 +966,51 @@ body.research-page .project-follow {
   margin-top: 26px;
 }
 
-body.research-page .contact h2 {
-  margin-top: 8px;
+body.research-page .contact {
+  padding: 28px 0 36px;
+  border-top: 0;
+}
+
+body.research-page .inquiry-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kicker arrow"
+    "copy arrow";
+  column-gap: 28px;
+  row-gap: 8px;
+  align-items: start;
+  padding: 22px 0 24px;
+  border-top: 1px solid rgba(176, 170, 152, 0.62);
+  border-bottom: 1px solid rgba(176, 170, 152, 0.62);
+  background: transparent;
+  color: var(--carbon);
+}
+
+body.research-page .inquiry-callout .kicker {
+  grid-area: kicker;
+}
+
+body.research-page .inquiry-copy {
+  grid-area: copy;
+  max-width: 42em;
+}
+
+body.research-page .inquiry-callout h2 {
+  margin: 0 0 8px;
+}
+
+body.research-page .inquiry-callout p {
+  margin: 0;
+}
+
+body.research-page .inquiry-callout .diag-arrow {
+  grid-area: arrow;
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+  color: var(--forest);
 }
 
 /* Inner pages: keep existing structure readable under the new theme */
@@ -1025,6 +1088,14 @@ body.research-page .contact h2 {
 
 @media (hover: hover) {
   body.research-page .subnav a:hover { color: var(--hover); }
+  body.research-page .inquiry-callout:hover { color: var(--hover); }
+  body.research-page .inquiry-callout:hover h2,
+  body.research-page .inquiry-callout:hover p,
+  body.research-page .inquiry-callout:hover .kicker { color: var(--hover); }
+  body.research-page .inquiry-callout:hover .diag-arrow {
+    transform: translate(3px, -3px);
+    color: var(--hover);
+  }
   nav ul a:hover,
   .footer-links a:hover,
   .profile-strip a:hover,
@@ -1070,9 +1141,15 @@ body.research-page .contact h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a, .arrow, .diag-arrow, .consult-nav, .menu-btn-bars, .menu-btn-bars::before, .menu-btn-bars::after {
+  a, .arrow, .diag-arrow, .consult-nav, .menu-btn-bars, .menu-btn-bars::before, .menu-btn-bars::after,
+  body.research-page .inquiry-callout,
+  body.research-page .inquiry-callout .diag-arrow {
     animation: none !important;
     transition: none !important;
+  }
+  body.research-page .inquiry-callout:hover .diag-arrow,
+  body.research-page .inquiry-callout:focus-visible .diag-arrow {
+    transform: none;
   }
 }
 
@@ -1132,15 +1209,25 @@ body.research-page .contact h2 {
   }
   nav ul a, .consult-nav { min-height: 44px; }
   body.research-page { --header-offset: 80px; }
-  body.research-page .story-grid,
-  body.research-page .project-grid,
-  body.research-page .contact-grid {
+  body.research-page .story-grid {
     grid-template-columns: 1fr;
     gap: 22px;
   }
+  body.research-page .project-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "meta"
+      "prose";
+    gap: 18px;
+  }
   body.research-page .story,
-  body.research-page .project-block,
-  body.research-page .contact { padding: 40px 0; }
+  body.research-page .project-block { padding: 40px 0; }
+  body.research-page .contact { padding: 24px 0 32px; }
+  body.research-page .inquiry-callout {
+    column-gap: 16px;
+    padding: 18px 0 20px;
+  }
   .hero, .achievement-grid, .research-grid, .scholarship-grid, .consult-gateway, .footer-grid,
   .consult-hero-grid, .consult-split, .story-grid, .translate-grid, .quiet-grid, .people-grid,
   .contact-grid, .project-grid, .research-head, .row, .dir-grid, .strain-groups {
