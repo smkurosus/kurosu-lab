@@ -1122,8 +1122,41 @@ body.publications-page .record-meta span:last-child {
 }
 
 body.publications-page .record-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--forest);
-  border-bottom: 1px solid var(--bronze);
+  border-bottom: 0;
+}
+
+body.publications-page .record-meta .diag-arrow {
+  position: static;
+  width: 11px;
+  height: 11px;
+  color: currentColor;
+}
+
+body.publications-page .pub-tabs {
+  gap: 4px 18px;
+}
+
+body.publications-page .pub-tab,
+body.publications-page .pub-tab.active {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  color: var(--forest);
+  padding: 4px 0 3px;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.publications-page .pub-tab.active {
+  color: var(--carbon);
+  font-weight: 500;
+  border-bottom-color: var(--carbon);
 }
 
 body.publications-page .pub-controls {
@@ -1140,15 +1173,32 @@ body.publications-page .pub-filters {
   width: 100%;
 }
 
-body.publications-page .pub-filters label {
-  display: block;
-  width: 100%;
-  font-size: 12px;
+body.publications-page .pub-program-control {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+body.publications-page .pub-program-control label {
+  font-size: 14px;
   color: var(--forest);
+  white-space: nowrap;
+}
+
+body.publications-page #pub-program,
+body.publications-page #pub-search {
+  border: 0;
+  border-bottom: 1px solid rgba(176, 170, 152, 0.9);
+  background: transparent;
+  border-radius: 0;
+  color: var(--carbon);
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 0;
 }
 
 body.publications-page #pub-program {
-  min-width: 240px;
+  min-width: 220px;
 }
 
 body.publications-page #pub-search {
@@ -1205,19 +1255,20 @@ body.publications-page .pub-venue {
 }
 
 body.publications-page .pub-venue a.pub-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 8px;
+  display: inline;
+  margin-left: 0;
   color: var(--forest);
   border-bottom: 0;
   white-space: nowrap;
 }
 
 body.publications-page .pub-link .diag-arrow {
+  display: inline-block;
   position: static;
   width: 12px;
   height: 12px;
+  margin-left: 3px;
+  vertical-align: -1px;
   color: currentColor;
 }
 
@@ -1255,8 +1306,16 @@ body.publications-page .patent-note {
   body.publications-page .section-switch a:hover,
   body.publications-page .record-meta a:hover,
   body.publications-page .pub-link:hover,
-  body.publications-page .pub-programs a:hover {
+  body.publications-page .pub-programs a:hover,
+  body.publications-page .pub-tab:hover {
     color: var(--hover);
+  }
+  body.publications-page .pub-tab:hover {
+    border-bottom-color: var(--hover);
+  }
+  body.publications-page .pub-tab.active:hover {
+    color: var(--carbon);
+    border-bottom-color: var(--carbon);
   }
   body.publications-page .section-switch a:hover {
     border-bottom-color: var(--hover);
@@ -1268,6 +1327,7 @@ body.publications-page .patent-note {
 
 @media (prefers-reduced-motion: reduce) {
   body.publications-page .section-switch a,
+  body.publications-page .pub-tab,
   body.publications-page .pub-link .diag-arrow {
     transition: none !important;
   }
@@ -1284,11 +1344,17 @@ body.publications-page .patent-note {
   }
   body.publications-page .pub-section { padding: 40px 0; }
   body.publications-page .pub-filters,
+  body.publications-page .pub-program-control,
   body.publications-page .pub-search,
   body.publications-page #pub-program,
   body.publications-page #pub-search {
     width: 100%;
     min-width: 0;
+  }
+  body.publications-page .pub-program-control {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
   }
 }
 
