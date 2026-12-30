@@ -1020,7 +1020,10 @@ body.publications-page {
 
 body.publications-page #publications,
 body.publications-page #books,
-body.publications-page #patents {
+body.publications-page #patents,
+body.publications-page #publications h2,
+body.publications-page #books h2,
+body.publications-page #patents h2 {
   scroll-margin-top: var(--header-offset);
 }
 
