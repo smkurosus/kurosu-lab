@@ -115,6 +115,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (searchInput) searchInput.addEventListener("input", applyFilter);
     if (programSelect) {
+      var usedPrograms = {};
+      document.querySelectorAll(".pub-item[data-programs]").forEach(function (item) {
+        (item.getAttribute("data-programs") || "").split(/\s+/).forEach(function (id) {
+          if (id) usedPrograms[id] = true;
+        });
+      });
+      Array.prototype.slice.call(programSelect.options).forEach(function (option) {
+        if (option.value !== "all" && !usedPrograms[option.value]) option.remove();
+      });
       programSelect.addEventListener("change", function () {
         activeProgram = programSelect.value || "all";
         applyFilter();

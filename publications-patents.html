@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/styles.css?v=20261229-2d">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-2e">
 </head>
 <body class="publications-page">
 <header class="site-header">
@@ -51,8 +51,8 @@
       <a href="#patents">Patents</a>
     </nav>
     <p class="record-meta">
-      <a href="https://orcid.org/0000-0003-0092-0619" target="_blank" rel="noopener">ORCID 0000-0003-0092-0619</a>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kurosu+M%5BAuthor%5D" target="_blank" rel="noopener">PubMed</a>
+      <a href="https://orcid.org/0000-0003-0092-0619" target="_blank" rel="noopener">ORCID 0000-0003-0092-0619<svg class="diag-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.2 11.8 11.8 4.2M6.4 4.2h5.4v5.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kurosu+M%5BAuthor%5D" target="_blank" rel="noopener">PubMed<svg class="diag-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.2 11.8 11.8 4.2M6.4 4.2h5.4v5.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a>
       <span>34 publications</span>
       <span>6 books and chapters</span>
       <span>11 patents and filings</span>
@@ -70,10 +70,18 @@
       <button class="pub-tab" type="button" data-filter="patents" aria-pressed="false">Patents (11)</button>
     </div>
     <div class="pub-filters">
-      <label for="pub-program">Research program</label>
-      <select id="pub-program" class="pub-search">
-        <option value="all">All programs</option><option value="1">MraY / MurX / WecA</option><option value="2">Menaquinone biosynthesis</option><option value="3">MDR Gram-negative pathogens</option><option value="4">AglH / DPAGT1</option><option value="5">Apoptosis-inducing natural products</option><option value="6">Synthetic methodology</option>
-      </select>
+      <div class="pub-program-control">
+        <label for="pub-program">Research Program:</label>
+        <select id="pub-program">
+          <option value="all">All programs</option>
+          <option value="1">MraY / MurX / WecA</option>
+          <option value="2">Menaquinone biosynthesis</option>
+          <option value="3">MDR Gram-negative pathogens</option>
+          <option value="4">AglH / DPAGT1</option>
+          <option value="5">Apoptosis-inducing natural products</option>
+          <option value="6">Synthetic methodology</option>
+        </select>
+      </div>
       <label for="pub-search" class="hidden">Filter by keyword, target, or author</label>
       <input id="pub-search" class="pub-search" type="search" placeholder="Filter by target, journal, or year...">
     </div>
@@ -202,6 +210,6 @@
   <div class="wrap footer-bottom">Michio Kurosu, PhD · Academic Profile</div>
 </footer>
 
-<script src="assets/main.js?v=20261229-2d" defer></script>
+<script src="assets/main.js?v=20261229-2e" defer></script>
 </body>
 </html>
