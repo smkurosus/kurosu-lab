@@ -54,22 +54,37 @@ document.addEventListener("DOMContentLoaded", function () {
   var searchInput = document.getElementById("pub-search");
   var countEl = document.getElementById("pub-count");
 
+  var programSelect = document.getElementById("pub-program");
+
   if (tabs.length && sections.length) {
     var activeFilter = "all";
+    var activeProgram = "all";
+
+    function itemMatchesFilter(item) {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "highlighted") {
+        return item.getAttribute("data-highlight") === "true" || item.getAttribute("data-category") === "highlighted";
+      }
+      return item.getAttribute("data-category") === activeFilter;
+    }
+
+    function itemMatchesProgram(item) {
+      if (activeProgram === "all") return true;
+      var programs = (item.getAttribute("data-programs") || "").split(/\s+/);
+      return programs.indexOf(activeProgram) !== -1;
+    }
 
     function applyFilter() {
       var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
       var visibleTotal = 0;
 
       sections.forEach(function (sec) {
-        var cat = sec.getAttribute("data-category");
-        var catMatch = activeFilter === "all" || activeFilter === cat;
         var items = sec.querySelectorAll(".pub-item");
         var visibleInSec = 0;
 
         items.forEach(function (item) {
           var text = item.textContent.toLowerCase();
-          var match = catMatch && (!q || text.indexOf(q) !== -1);
+          var match = itemMatchesFilter(item) && itemMatchesProgram(item) && (!q || text.indexOf(q) !== -1);
           item.classList.toggle("hidden", !match);
           if (match) {
             visibleInSec += 1;
@@ -99,6 +114,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (searchInput) searchInput.addEventListener("input", applyFilter);
+    if (programSelect) {
+      programSelect.addEventListener("change", function () {
+        activeProgram = programSelect.value || "all";
+        applyFilter();
+      });
+    }
     applyFilter();
   }
 });

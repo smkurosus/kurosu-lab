@@ -1013,6 +1013,285 @@ body.research-page .inquiry-callout .diag-arrow {
   color: var(--forest);
 }
 
+/* Publications and patents page */
+body.publications-page {
+  --header-offset: 76px;
+}
+
+body.publications-page #publications,
+body.publications-page #books,
+body.publications-page #patents {
+  scroll-margin-top: var(--header-offset);
+}
+
+body.publications-page .page-head {
+  padding: 56px 0 28px;
+}
+
+body.publications-page .page-head .kicker,
+body.publications-page .story-side .kicker,
+body.publications-page .story-side .num {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+  line-height: 1.4;
+}
+
+body.publications-page .page-head h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -0.03em;
+}
+
+body.publications-page .page-head .lead,
+body.publications-page .pub-authors,
+body.publications-page .pub-venue,
+body.publications-page .patent-note {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #42483e;
+}
+
+body.publications-page .page-head .lead {
+  margin-top: 16px;
+  max-width: 40em;
+  color: var(--forest);
+}
+
+body.publications-page .section-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--taupe);
+}
+
+body.publications-page .section-switch a {
+  color: var(--forest);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(176, 170, 152, 0.8);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.publications-page .section-switch a:focus-visible,
+body.publications-page .pub-link:focus-visible,
+body.publications-page .pub-programs a:focus-visible,
+body.publications-page .record-meta a:focus-visible,
+body.publications-page .pub-tab:focus-visible,
+body.publications-page .pub-search:focus-visible,
+body.publications-page #pub-program:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+body.publications-page .record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--forest);
+}
+
+body.publications-page .record-meta a,
+body.publications-page .record-meta span {
+  white-space: nowrap;
+  padding-right: 14px;
+  margin-right: 14px;
+  border-right: 1px solid rgba(176, 170, 152, 0.7);
+}
+
+body.publications-page .record-meta a:last-child,
+body.publications-page .record-meta span:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+body.publications-page .record-meta a {
+  color: var(--forest);
+  border-bottom: 1px solid var(--bronze);
+}
+
+body.publications-page .pub-controls {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom-color: rgba(176, 170, 152, 0.55);
+}
+
+body.publications-page .pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  width: 100%;
+}
+
+body.publications-page .pub-filters label {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  color: var(--forest);
+}
+
+body.publications-page #pub-program {
+  min-width: 240px;
+}
+
+body.publications-page #pub-search {
+  flex: 1 1 280px;
+  min-width: 280px;
+}
+
+body.publications-page #pub-count {
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+body.publications-page .pub-section {
+  padding: 56px 0;
+  border-bottom: 0;
+  border-top: 1px solid rgba(176, 170, 152, 0.55);
+}
+
+body.publications-page .story-grid {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 48px;
+}
+
+body.publications-page .story-side .num {
+  margin-bottom: 8px;
+}
+
+body.publications-page .pub-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+
+body.publications-page .pub-item {
+  padding: 18px 0;
+  border-top: 1px solid rgba(176, 170, 152, 0.4);
+}
+
+body.publications-page .pub-title {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--carbon);
+}
+
+body.publications-page .pub-authors,
+body.publications-page .pub-venue {
+  margin-top: 6px;
+}
+
+body.publications-page .pub-venue a.pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  color: var(--forest);
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+body.publications-page .pub-link .diag-arrow {
+  position: static;
+  width: 12px;
+  height: 12px;
+  color: currentColor;
+}
+
+body.publications-page .pub-programs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+
+body.publications-page .pub-programs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid rgba(176, 170, 152, 0.7);
+  color: var(--forest);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+body.publications-page .patent-subhead {
+  margin: 36px 0 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+body.publications-page .patent-note {
+  margin: 0 0 8px;
+  max-width: 46em;
+}
+
+@media (hover: hover) {
+  body.publications-page .section-switch a:hover,
+  body.publications-page .record-meta a:hover,
+  body.publications-page .pub-link:hover,
+  body.publications-page .pub-programs a:hover {
+    color: var(--hover);
+  }
+  body.publications-page .section-switch a:hover {
+    border-bottom-color: var(--hover);
+  }
+  body.publications-page .pub-link:hover .diag-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.publications-page .section-switch a,
+  body.publications-page .pub-link .diag-arrow {
+    transition: none !important;
+  }
+  body.publications-page .pub-link:hover .diag-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  body.publications-page { --header-offset: 80px; }
+  body.publications-page .story-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  body.publications-page .pub-section { padding: 40px 0; }
+  body.publications-page .pub-filters,
+  body.publications-page .pub-search,
+  body.publications-page #pub-program,
+  body.publications-page #pub-search {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 /* Inner pages: keep existing structure readable under the new theme */
 .page-head { padding: 48px 0 32px; border-bottom: 1px solid var(--rule); }
 .page-head .kicker { display: block; margin-bottom: 14px; }
