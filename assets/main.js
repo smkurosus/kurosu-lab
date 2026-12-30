@@ -59,13 +59,51 @@ document.addEventListener("DOMContentLoaded", function () {
   if (tabs.length && sections.length) {
     var activeFilter = "all";
     var activeProgram = "all";
+    var hashFilters = {
+      "#publications": "peer-reviewed",
+      "#books": "books",
+      "#patents": "patents"
+    };
+    var filterHashes = {
+      "peer-reviewed": "#publications",
+      books: "#books",
+      patents: "#patents"
+    };
 
     function itemMatchesFilter(item) {
       if (activeFilter === "all") return true;
-      if (activeFilter === "highlighted") {
-        return item.getAttribute("data-highlight") === "true" || item.getAttribute("data-category") === "highlighted";
-      }
       return item.getAttribute("data-category") === activeFilter;
+    }
+
+    function setActiveTab(filter) {
+      activeFilter = filter || "all";
+      tabs.forEach(function (tab) {
+        var on = (tab.getAttribute("data-filter") || "all") === activeFilter;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function syncHash(filter) {
+      var next = filterHashes[filter] || "";
+      var url = location.pathname + location.search + next;
+      if (location.hash !== next) history.replaceState(null, "", url);
+    }
+
+    function scrollToFilter(filter) {
+      var id = (filterHashes[filter] || "").slice(1);
+      var section = id ? document.getElementById(id) : null;
+      if (!section || section.classList.contains("hidden")) return;
+      var heading = section.querySelector("h2") || section;
+      heading.scrollIntoView({ block: "start" });
+    }
+
+    function applyHash(scroll) {
+      var filter = hashFilters[location.hash];
+      if (!filter) return;
+      setActiveTab(filter);
+      applyFilter();
+      if (scroll) scrollToFilter(filter);
     }
 
     function itemMatchesProgram(item) {
@@ -102,14 +140,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        tabs.forEach(function (t) {
-          t.classList.remove("active");
-          t.setAttribute("aria-pressed", "false");
-        });
-        tab.classList.add("active");
-        tab.setAttribute("aria-pressed", "true");
-        activeFilter = tab.getAttribute("data-filter") || "all";
+        var filter = tab.getAttribute("data-filter") || "all";
+        setActiveTab(filter);
         applyFilter();
+        syncHash(filter);
       });
     });
 
@@ -130,5 +164,13 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
     applyFilter();
+    applyHash(true);
+    window.addEventListener("hashchange", function () {
+      if (hashFilters[location.hash]) applyHash(true);
+      else if (!location.hash) {
+        setActiveTab("all");
+        applyFilter();
+      }
+    });
   }
 });
